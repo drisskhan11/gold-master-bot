@@ -1,0 +1,6 @@
+requirements.txtpython-telegram-bot
+openai
+groq
+requests
+pandas
+feedparser
