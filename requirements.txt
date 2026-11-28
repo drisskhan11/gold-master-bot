@@ -1,4 +1,4 @@
-requirements.txtpython-telegram-bot
+python-telegram-bot
 openai
 groq
 requests
