@@ -6,20 +6,14 @@ import feedparser
 from datetime import datetime, timezone
 from telegram import Bot
 from groq import Groq
-from openai import OpenAI
 
 # --- الإعدادات ---
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
 TWELVEDATA_API_KEY = os.environ.get("TWELVEDATA_API_KEY")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
-OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY")
 
 groq_client = Groq(api_key=GROQ_API_KEY)
-openrouter_client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=OPENROUTER_API_KEY,
-)
 
 ACCOUNT_BALANCE = 100.0
 RISK_PERCENT = 2.0
@@ -146,7 +140,7 @@ async def main():
         final_decision = "WAIT"
         reason = "لا توجد إشارة واضحة أو الأخبار محايدة."
 
-    # إدارة المخاطر (إلا كان قرار قوي)
+    # إدارة المخاطر
     entry, sl, tp, lot_size = 0, 0, 0, 0
     if final_decision in ["STRONG BUY", "STRONG SELL"]:
         entry = data['price']
@@ -159,7 +153,6 @@ async def main():
         sl_pips = abs(entry - sl) * 100
         lot_size = calculate_lot_size(ACCOUNT_BALANCE, RISK_PERCENT, sl_pips)
 
-    # إرسال الرسالة
     message = f"""
 🧠 **قرار العقل المدبر (Master Bot)** 🧠
 
